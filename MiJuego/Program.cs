@@ -1,4 +1,5 @@
-﻿using Kart;
+﻿using System.Numerics;
+using Kart;
 using MiJuego;
 using Raylib_cs;
 
@@ -13,6 +14,15 @@ namespace MiJuegoRaylib
             const int screenHeight = 450;
 
             Pelota p = new Pelota();
+            MiJuego.Kart kart = new MiJuego.Kart();
+            Arbol arbol = new Arbol(kart, 0, 180);
+            MedioDeTransporte[] mediosDeTransporte =
+            {
+                new Persona(new Vector2(50, 380), 1.5f),
+                new Bicicleta(new Vector2(50, 300), 2.5f),
+                new Carro(new Vector2(50, 220), 0.05f, 4f),
+                new Helicoptero(new Vector2(50, 400), 2f, 100f)
+            };
 
 
             Raylib.InitWindow(screenWidth, screenHeight, "raylib [core] con C# - Ventana de prueba");
@@ -27,7 +37,12 @@ namespace MiJuegoRaylib
                 // ----------------------------------------------------------------------------------
                 //Leer el estado del teclado y si se presiona la tecla espacio hacer acelerar al kart
                 p.Actualizar();
+                kart.Actualizar();
+                arbol.Actualizar();
                 miFLor.Actualizar();
+
+                foreach (MedioDeTransporte medio in mediosDeTransporte)
+                    medio.Moverse();
 
 
                 // 2. Dibujar elementos en pantalla
@@ -36,8 +51,13 @@ namespace MiJuegoRaylib
                 Raylib.ClearBackground(Color.RayWhite);
 
                 p.Draw();
+                kart.Draw();
+                arbol.Draw();
                 miFLor.Draw();
-                miSegundaFlor.Draw();
+                miSegundaFlor.Draw                      ();
+
+                foreach (MedioDeTransporte medio in mediosDeTransporte)
+                    medio.Dibujar();
 
 
 

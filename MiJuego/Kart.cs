@@ -1,46 +1,42 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Raylib_cs;
 
 namespace MiJuego
 {
     internal class Kart
     {
-        public float gravedad = 0.1f;
-        public int a = 0;
-        public float v = 1f;
-
-        public float vy = 0;
-
         public float x = 0;
 
         public float y = 200f;
 
+        public Raylib_cs.Rectangle AreaColision =>
+            new Raylib_cs.Rectangle(x, y, 50, 38);
+
 
         public void Actualizar()
         {
-            x += 0;
-            y += gravedad;
-            y -= vy;
-            vy -= gravedad;
+            const float velocidad = 3f;
 
+            if (Raylib.IsKeyDown(KeyboardKey.W))
+                y -= velocidad;
+
+            if (Raylib.IsKeyDown(KeyboardKey.A))
+                x -= velocidad;
+
+            if (Raylib.IsKeyDown(KeyboardKey.S))
+                x += velocidad;
+
+            if (Raylib.IsKeyDown(KeyboardKey.D))
+                y += velocidad;
         }
+
         public void Draw()
         {
-            //Pintar un sprite en la posición x, 200
-            Raylib_cs.Raylib.DrawRectangle((int) x, (int) y, 50, 30, Raylib_cs.Color.Red);
-        }
+            Raylib.DrawRectangle((int)x, (int)y + 8, 50, 24, Color.Red);
 
-        public void Acelerar()
-        {
-            v++;
-        }
-
-        public void Saltar()
-        {
-            vy = 1;
+            Raylib.DrawCircle((int)x + 10, (int)y + 8, 7, Color.Black);
+            Raylib.DrawCircle((int)x + 40, (int)y + 8, 7, Color.Black);
+            Raylib.DrawCircle((int)x + 10, (int)y + 32, 7, Color.Black);
+            Raylib.DrawCircle((int)x + 40, (int)y + 32, 7, Color.Black);
         }
     }
 }
